@@ -11,6 +11,7 @@ from core.guard import RateLimiter, get_secret, log_event
 from core.kb import default_kb_path, load_kb
 from core.safety import MAX_CHARS, md_escape
 from core.search import SearchEngine
+from core.theme import apply_theme
 
 st.set_page_config(page_title="License Sahulat", page_icon="🚗", layout="centered")
 
@@ -47,7 +48,7 @@ except Exception as e:
 
 # ---------------- sidebar ----------------
 with st.sidebar:
-    st.markdown("### 🚗 License Sahulat")
+    st.markdown("### 📜 License Sahulat")
     st.caption(f"KB: `{os.path.basename(kb_path)}` · {len(engine.df)} passages")
     st.caption("Search: " + ("Hybrid BM25 + multilingual embeddings ✅" if engine.has_embeddings
                              else "Hybrid BM25 + TF-IDF (embeddings unavailable)"))
@@ -62,8 +63,7 @@ with st.sidebar:
         st.session_state.history = []
     st.caption("Answers come only from the provided passages. Always confirm on dlims.punjab.gov.pk.")
 
-st.title("🚗 License Sahulat")
-st.caption("Punjab driving licence guide · English · اردو · Roman Urdu")
+apply_theme()
 
 
 # ---------------- rendering ----------------

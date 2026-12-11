@@ -3,4 +3,9 @@ maxUploadSize = 5
 [browser]
 gatherUsageStats = false
 [theme]
-primaryColor = "#1f6f43"
+base = "light"
+primaryColor = "#9c3d1f"
+backgroundColor = "#f3e9d2"
+secondaryBackgroundColor = "#e6d5b0"
+textColor = "#3b2a1a"
+font = "serif"

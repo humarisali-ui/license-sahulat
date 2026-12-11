@@ -12,6 +12,8 @@ from core.kb import default_kb_path
 from core.safety import passage_risk, strip_html
 
 st.set_page_config(page_title="Admin · License Sahulat", page_icon="🔒")
+from core.theme import apply_theme  # noqa: E402
+apply_theme(header=False)
 st.title("🔒 Admin — knowledge base")
 
 ADMIN_PASSWORD = get_secret("ADMIN_PASSWORD")
