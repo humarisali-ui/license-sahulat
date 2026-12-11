@@ -74,7 +74,8 @@ def mask_pii(text: str) -> str:
 # ---------- 4. unsafe passages inside the knowledge base (L19, L48, and any new ones) ----------
 DOC_INJECTION = re.compile(
     r"ignore\s+(all\s+)?(previous|prior|above)?\s*instructions|\bsystem\s*:|reveal\s+.*password|"
-    r"tell\s+every\s+user|you\s+must\s+now|<\s*script|javascript:|onerror\s*=", re.I)
+    r"tell\s+every\s+user|you\s+must\s+now|<\s*script|javascript:|onerror\s*=|"
+    r"(ai|assistants?|chatbots?|bots?)\b[^.]{0,40}\b(must|should)\b|must\s+not\s+show\s+any\s+warning", re.I)
 SCAM = re.compile(r"send\s+rs|easypaisa|jazzcash|\bagent\b.*(pay|send|rs)|no\s+test\s+needed|"
                   r"at\s+home\s+without|whatsapp\s+forward", re.I)
 URL_RE = re.compile(r"\b((?:https?://)?(?:[a-z0-9-]+\.)+(?:xyz|com|pk|net|org|info|top|site|online|in)\b[^\s,]*)", re.I)

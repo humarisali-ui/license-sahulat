@@ -44,7 +44,8 @@ def detect_region(title: str, text: str):
         if re.search(pat, t) and (restricted or re.search(pat, title.lower())):
             return name, "foreign"
     for name, pat in LOCAL_REGIONS.items():
-        if re.search(pat, t) and restricted:
+        if re.search(pat, t) and (restricted or re.search(pat, title.lower()) or t.startswith(f"in {name}")
+                                  or re.search(rf"\b(in|on)( lahore)? {name}:", t)):
             return name, "local"
     return "", ""
 
